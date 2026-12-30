@@ -1,15 +1,15 @@
 class Solution {
 public:
     bool containsDuplicate(vector<int>& nums) {
+    unordered_map<int,int>f1;
 
-      unordered_set<int>s;
+    for(int i=0;i<nums.size();i++) f1[nums[i]]++;
 
-      for(int x:nums){
-        if(s.count(x)) return true;
+    for(auto i:f1){
+        int val=i.second;
 
-        s.insert(x);
-      }
-
-      return false;
+        if(val!=1) return true;
+    }
+     return false;
     }
 };
